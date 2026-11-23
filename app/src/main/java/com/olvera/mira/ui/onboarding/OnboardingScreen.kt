@@ -1,5 +1,6 @@
 package com.olvera.mira.ui.onboarding
 
+import com.olvera.mira.ui.onboarding.components.SelectableOptionCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,7 +26,8 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.olvera.mira.ui.onboarding.components.SelectableOptionCard
+import com.olvera.mira.R
+import com.olvera.mira.ui.onboarding.components.LevelOptionCard
 import com.olvera.mira.ui.theme.MiraInk
 import com.olvera.mira.ui.theme.MiraLime
 import com.olvera.mira.ui.theme.MiraMuted
@@ -114,6 +116,25 @@ fun OnboardingScreen(
                                     onClick = {
                                         onToggleInterest(interest)
                                     },
+                                    imageRes = when (interest) {
+                                        PhotographyInterest.COMPOSITION ->
+                                            R.drawable.interest_composition
+
+                                        PhotographyInterest.LIGHT_AND_SHADOW ->
+                                            R.drawable.interest_light_and_shadow
+
+                                        PhotographyInterest.ARCHITECTURE ->
+                                            R.drawable.interest_architecture
+
+                                        PhotographyInterest.COLORS ->
+                                            R.drawable.interest_colors
+
+                                        PhotographyInterest.REFLECTIONS ->
+                                            R.drawable.interest_reflections
+
+                                        PhotographyInterest.STREET_PHOTOGRAPHY ->
+                                            R.drawable.interest_street_photography
+                                    },
                                     modifier = Modifier.weight(1f)
                                 )
                             }
@@ -159,7 +180,6 @@ fun OnboardingScreen(
                         .weight(1f)
                         .fillMaxWidth()
                 ) {
-                    // Contenido desplazable
                     Column(
                         modifier = Modifier
                             .weight(1f)
@@ -185,11 +205,23 @@ fun OnboardingScreen(
                         )
 
                         PhotographyLevel.entries.forEach { level ->
-                            SelectableOptionCard(
+                            LevelOptionCard(
+                                imageRes = when (level) {
+                                    PhotographyLevel.BEGINNER ->
+                                        R.drawable.level_beginner
+
+                                    PhotographyLevel.HOBBYIST ->
+                                        R.drawable.level_hobbyist
+
+                                    PhotographyLevel.ADVANCED ->
+                                        R.drawable.level_advanced
+                                },
                                 title = level.toDisplayName(),
                                 description = level.toDescription(),
                                 selected = uiState.level == level,
-                                onClick = { onSelectLevel(level) }
+                                onClick = {
+                                    onSelectLevel(level)
+                                }
                             )
                         }
 
