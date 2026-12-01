@@ -1,13 +1,22 @@
 package com.olvera.mira.ui.home
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.olvera.mira.R
+import com.olvera.mira.ui.home.components.FeaturedMissionCard
+import com.olvera.mira.ui.home.components.HomeHeader
+import com.olvera.mira.ui.home.components.NearbyMissionsSection
+import com.olvera.mira.ui.home.components.WeeklyProgress
+import com.olvera.mira.ui.theme.MiraNightBackground
 
 @Composable
 fun HomeScreen(
@@ -18,44 +27,50 @@ fun HomeScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp)
+            .background(MiraNightBackground)
     ) {
 
-        Text(text = "MIRA")
+        Column(
+            modifier = modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp, vertical = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(24.dp)
+        ) {
+            HomeHeader(
+                userName = "Gonzalo",
+                onProfileClick = {
 
-        Text(text = uiState.challengeTitle)
+                }
+            )
 
-        Text(
-            text = "${uiState.completedDays} de " +
-                    "${uiState.totalDays} días completados"
-        )
+            WeeklyProgress(
+                completedDays = uiState.completedDays,
+                totalDays = uiState.totalDays
+            )
 
-        val mission = uiState.dailyMission
+            uiState.dailyMission?.let { mission ->
 
-        when {
-            uiState.isLoading -> {
-                Text(text = "Preparando tu misión...")
-            }
+                FeaturedMissionCard(
+                    mission = mission,
+                    imageRes = R.drawable.onboarding_city,
+                    onClick = {
+                        // Próximamente: abrir MissionDetailScreen
+                    }
+                )
 
-            uiState.errorMessage != null -> {
-                Text(text = uiState.errorMessage)
-            }
+                NearbyMissionsSection(
+                    mission = NearbyMissionSamples.items,
+                    onMissionClick = { missionId ->
 
-            mission != null -> {
-                Text(mission.title)
-                Text(mission.hook)
-                Text(mission.instructions)
-                Text("Técnica: ${mission.technique}")
+                    },
+                    onSeeAllClick = {
 
-            }
-
-            else -> {
-                Text("Tu misión de hoy estará aquí.")
+                    }
+                )
             }
         }
 
-
     }
-
 }
