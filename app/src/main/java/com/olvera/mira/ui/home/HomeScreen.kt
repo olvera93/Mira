@@ -9,6 +9,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.olvera.mira.R
@@ -23,6 +27,10 @@ fun HomeScreen(
     uiState: HomeUiState,
     modifier: Modifier = Modifier
 ) {
+
+    var selectedDestination by rememberSaveable {
+        mutableStateOf(HomeDestination.HOME)
+    }
 
     Column(
         modifier = Modifier
@@ -72,5 +80,12 @@ fun HomeScreen(
             }
         }
 
+        HomeBottomBar(
+            selectedDestination = selectedDestination,
+            onDestinationSelected = { destination ->
+                selectedDestination = destination
+            },
+            onCameraClick = {}
+        )
     }
 }
