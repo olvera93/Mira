@@ -1,6 +1,5 @@
 package com.olvera.mira.ui.home.components
 
-import android.R
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -60,7 +59,7 @@ fun FeaturedMissionCard(
                 )
 
                 Text(
-                    text = "MISSIÓN DEL DÍA · ${mission.durationMinutes} MIN",
+                    text = "MISIÓN DEL DÍA · ${mission.durationMinutes} MIN",
                     modifier = Modifier
                         .align(Alignment.TopStart)
                         .padding(14.dp)
@@ -122,7 +121,8 @@ fun FeaturedMissionCard(
                 ) {
                     Text(
                         text = "Ver misión",
-                        fontWeight = FontWeight.SemiBold
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.Bold
                     )
                 }
             }

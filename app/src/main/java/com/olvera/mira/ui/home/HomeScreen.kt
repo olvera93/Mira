@@ -25,6 +25,7 @@ import com.olvera.mira.ui.theme.MiraNightBackground
 @Composable
 fun HomeScreen(
     uiState: HomeUiState,
+    onMissionClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -63,9 +64,7 @@ fun HomeScreen(
                 FeaturedMissionCard(
                     mission = mission,
                     imageRes = R.drawable.onboarding_city,
-                    onClick = {
-                        // Próximamente: abrir MissionDetailScreen
-                    }
+                    onClick = onMissionClick
                 )
 
                 NearbyMissionsSection(
