@@ -18,11 +18,14 @@ class LocalMissionRepositoryTest {
     }
 
     @Test
-    fun `every mission has a lesson and a self check`() = runBlocking {
+    fun `every mission has teaching content and a self check`() = runBlocking {
         repository.getAllMissions().forEach { mission ->
             assertTrue(mission.id, mission.lesson.keyPoints.isNotEmpty())
             assertTrue(mission.id, mission.selfCheck.isNotEmpty())
             assertTrue(mission.id, mission.badgeName.isNotBlank())
+            assertTrue(mission.id, mission.practiceSteps.isNotEmpty())
+            assertTrue(mission.id, mission.photoObjective.isNotBlank())
+            assertTrue(mission.id, mission.techniqueExplanation.isNotBlank())
         }
     }
 

@@ -74,7 +74,7 @@ fun LessonScreen(
             Eyebrow(mission.technique)
             Text(lesson.title, style = MaterialTheme.typography.headlineSmall)
             Text("⏱ 1 min · Tutorial rápido", style = MaterialTheme.typography.bodySmall, color = TextMuted)
-            Text(lesson.explanation)
+            Text(mission.techniqueExplanation)
 
             lesson.keyPoints.forEachIndexed { index, point ->
                 Row(

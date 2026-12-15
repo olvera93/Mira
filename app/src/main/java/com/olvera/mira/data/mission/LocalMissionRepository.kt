@@ -24,14 +24,22 @@ class LocalMissionRepository : MissionRepository {
                 title = "Encuentra lo extraordinario",
                 hook = "Fotografía algo cotidiano que casi nadie mira.",
                 technique = "Observación y selección del sujeto",
+                techniqueExplanation = "La fotografía comienza antes de presionar el obturador.\n\n" +
+                    "Aprende a observar tu entorno e identificar pequeños detalles que normalmente pasan desapercibidos. " +
+                    "Busca texturas, formas, patrones, contrastes o elementos que cuenten una historia.\n\n" +
+                    "El secreto está en elegir un sujeto y darle protagonismo dentro de tu composición.",
+                practiceSteps = listOf(
+                    "Observa tu entorno e identifica tres detalles que normalmente ignorarías.",
+                    "Acércate al que más llame tu atención y elimina lo que distraiga.",
+                    "Prueba diferentes ángulos y perspectivas antes de disparar."
+                ),
+                photoObjective = "Una fotografía de un objeto o detalle cotidiano que, gracias a tu perspectiva, parezca extraordinario.",
                 durationMinutes = 10,
                 instructions = "Camina diez minutos sin prisa. Elige un solo detalle de tu " +
                     "ciudad (una textura, una manija, una grieta) y acércate hasta que llene " +
                     "la mayor parte del encuadre.",
                 lesson = Lesson(
                     title = "Una foto, un sujeto",
-                    explanation = "Las fotos fuertes dicen una sola cosa. Antes de disparar " +
-                        "pregúntate: ¿qué quiero que vea primero quien mire esta foto?",
                     keyPoints = listOf(
                         "Elige un sujeto claro antes de levantar la cámara.",
                         "Acércate: si dudas, da dos pasos más.",
@@ -55,15 +63,21 @@ class LocalMissionRepository : MissionRepository {
                 title = "Sal del centro",
                 hook = "Coloca a tu sujeto fuera del centro y observa cómo cambia la foto.",
                 technique = "Regla de los tercios",
+                techniqueExplanation = "Divide la imagen en tres partes iguales a lo ancho y a lo " +
+                    "alto. Los puntos donde se cruzan las líneas son lugares naturales " +
+                    "para poner tu sujeto.",
+                practiceSteps = listOf(
+                    "Activa la guía de tercios en la cámara.",
+                    "Coloca a tu sujeto sobre una de las cuatro intersecciones.",
+                    "Gira o muévete para dejar espacio hacia donde mira o avanza."
+                ),
+                photoObjective = "Una fotografía con un sujeto aislado fuera del centro y con aire hacia donde mira.",
                 durationMinutes = 10,
                 instructions = "Encuentra una persona, árbol o farol aislado. Usa la " +
                     "cuadrícula y colócalo sobre una de las intersecciones, dejando espacio " +
                     "hacia donde mira o se mueve.",
                 lesson = Lesson(
                     title = "La regla de los tercios",
-                    explanation = "Divide la imagen en tres partes iguales a lo ancho y a lo " +
-                        "alto. Los puntos donde se cruzan las líneas son lugares naturales " +
-                        "para poner tu sujeto.",
                     keyPoints = listOf(
                         "Pon el sujeto en una intersección, no en el centro.",
                         "Coloca el horizonte en el tercio superior o inferior.",
@@ -87,14 +101,20 @@ class LocalMissionRepository : MissionRepository {
                 title = "Sigue la línea",
                 hook = "Usa calles, banquetas o barandales para guiar la mirada.",
                 technique = "Líneas guía",
+                techniqueExplanation = "El ojo sigue las líneas de forma natural. Si la línea " +
+                    "termina en tu sujeto, la foto se ordena sola.",
+                practiceSteps = listOf(
+                    "Busca calles, banquetas, barandales o vías que formen líneas.",
+                    "Haz que la línea entre por una esquina o borde del encuadre.",
+                    "Baja la cámara y prueba al menos dos alturas."
+                ),
+                photoObjective = "Una fotografía donde una línea clara lleve la mirada hasta tu punto de interés.",
                 durationMinutes = 15,
                 instructions = "Busca una línea que entre por una esquina o borde de la foto " +
                     "y lleve hacia un punto de interés. Agáchate o cambia de lado hasta que " +
                     "la línea se vea fuerte.",
                 lesson = Lesson(
                     title = "Líneas que guían la mirada",
-                    explanation = "El ojo sigue las líneas de forma natural. Si la línea " +
-                        "termina en tu sujeto, la foto se ordena sola.",
                     keyPoints = listOf(
                         "Haz que la línea empiece en un borde o esquina.",
                         "Las diagonales dan más energía que las horizontales.",
@@ -118,14 +138,20 @@ class LocalMissionRepository : MissionRepository {
                 title = "Persigue la luz",
                 hook = "Fotografía el mismo lugar con luz de frente, lateral y a contraluz.",
                 technique = "Dirección de la luz",
+                techniqueExplanation = "La misma escena se ve plana, dramática o mágica según de " +
+                    "dónde venga la luz. La luz lateral revela texturas y volumen.",
+                practiceSteps = listOf(
+                    "Elige un objeto que puedas rodear.",
+                    "Fotografíalo con luz de frente, de lado y a contraluz.",
+                    "Compara las tres y quédate con la que tenga más volumen."
+                ),
+                photoObjective = "Una fotografía donde la dirección de la luz revele forma, textura o una silueta.",
                 durationMinutes = 15,
                 instructions = "Elige un objeto que puedas rodear. Toma una foto con el sol " +
                     "detrás de ti, otra con el sol a un lado y otra con el sol detrás del " +
                     "objeto. Quédate con la que tenga más volumen.",
                 lesson = Lesson(
                     title = "La luz cambia todo",
-                    explanation = "La misma escena se ve plana, dramática o mágica según de " +
-                        "dónde venga la luz. La luz lateral revela texturas y volumen.",
                     keyPoints = listOf(
                         "Luz frontal: colores fieles, poca textura.",
                         "Luz lateral: volumen, sombras y textura.",
@@ -149,14 +175,20 @@ class LocalMissionRepository : MissionRepository {
                 title = "La ciudad al revés",
                 hook = "Encuentra un reflejo en un charco, ventana o superficie pulida.",
                 technique = "Reflejos y simetría",
+                techniqueExplanation = "La simetría transmite calma y orden. Los reflejos te dan " +
+                    "una segunda versión de la escena y rompen la rutina visual.",
+                practiceSteps = listOf(
+                    "Busca un charco, ventana o superficie pulida.",
+                    "Acerca la cámara a la superficie para agrandar el reflejo.",
+                    "Usa la guía de simetría y el nivel para alinear la foto."
+                ),
+                photoObjective = "Una fotografía simétrica donde el reflejo sea tan importante como la escena real.",
                 durationMinutes = 15,
                 instructions = "Busca un reflejo y alinea la línea donde se encuentra con la " +
                     "realidad en el centro de la guía de simetría. Mantén el teléfono " +
                     "nivelado.",
                 lesson = Lesson(
                     title = "Simetría y reflejos",
-                    explanation = "La simetría transmite calma y orden. Los reflejos te dan " +
-                        "una segunda versión de la escena y rompen la rutina visual.",
                     keyPoints = listOf(
                         "Para simetría, centra el sujeto sin miedo.",
                         "Acerca la cámara al charco para un reflejo más grande.",
@@ -180,14 +212,20 @@ class LocalMissionRepository : MissionRepository {
                 title = "Un marco dentro del marco",
                 hook = "Encuadra tu sujeto a través de una puerta, arco o ventana.",
                 technique = "Encuadre natural",
+                techniqueExplanation = "Un marco dentro de la foto dirige la mirada, da " +
+                    "profundidad y cuenta dónde estabas parado.",
+                practiceSteps = listOf(
+                    "Encuentra un arco, ventana, puerta o ramas.",
+                    "Coloca a tu sujeto dentro de ese hueco.",
+                    "Toca el sujeto para enfocar y medir la luz ahí."
+                ),
+                photoObjective = "Una fotografía donde un marco natural rodee al sujeto y dé profundidad.",
                 durationMinutes = 15,
                 instructions = "Encuentra un hueco (arco, ventana, ramas) y úsalo para " +
                     "rodear a tu sujeto. Prueba enfocar el sujeto y dejar el marco más " +
                     "oscuro o desenfocado.",
                 lesson = Lesson(
                     title = "Encuadre natural",
-                    explanation = "Un marco dentro de la foto dirige la mirada, da " +
-                        "profundidad y cuenta dónde estabas parado.",
                     keyPoints = listOf(
                         "El marco no necesita rodear todo el sujeto.",
                         "Un marco oscuro hace que el sujeto brille.",
@@ -211,13 +249,19 @@ class LocalMissionRepository : MissionRepository {
                 title = "Tu ciudad en una foto",
                 hook = "Combina lo aprendido para contar cómo se siente tu ciudad.",
                 technique = "Composición completa",
+                techniqueExplanation = "Las técnicas son herramientas para contar algo. Elige " +
+                    "primero la historia y luego las herramientas que la refuercen.",
+                practiceSteps = listOf(
+                    "Elige una palabra que describa tu ciudad.",
+                    "Busca una escena que la represente.",
+                    "Combina al menos dos técnicas de la semana y toma varias fotos."
+                ),
+                photoObjective = "Una fotografía que transmita tu palabra usando al menos dos técnicas de la semana.",
                 durationMinutes = 20,
                 instructions = "Piensa en una palabra que describa tu ciudad. Sal a " +
                     "buscarla y usa al menos dos técnicas de esta semana en una sola foto.",
                 lesson = Lesson(
                     title = "Junta todo",
-                    explanation = "Las técnicas son herramientas para contar algo. Elige " +
-                        "primero la historia y luego las herramientas que la refuercen.",
                     keyPoints = listOf(
                         "Empieza con una idea, no con la cámara.",
                         "Combina sujeto claro, buena luz y una composición.",

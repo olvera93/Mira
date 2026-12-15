@@ -7,6 +7,12 @@ data class Mission(
     val hook: String,
     val instructions: String,
     val technique: String,
+    /** Why the technique works; shown on the mission detail and lesson screens. */
+    val techniqueExplanation: String,
+    /** Concrete steps to follow while shooting. */
+    val practiceSteps: List<String>,
+    /** What the finished photo should achieve. */
+    val photoObjective: String,
     val durationMinutes: Int,
     val lesson: Lesson,
     val overlay: CameraOverlay,
@@ -24,10 +30,9 @@ data class Mission(
     }
 }
 
-/** Short teaching card shown before the user goes out to shoot. */
+/** One-minute tutorial ("Aprendizaje") for the mission's technique. */
 data class Lesson(
     val title: String,
-    val explanation: String,
     val keyPoints: List<String>,
     val proTip: String
 )
