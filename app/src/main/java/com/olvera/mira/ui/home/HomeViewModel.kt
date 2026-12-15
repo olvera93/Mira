@@ -6,7 +6,7 @@ import androidx.lifecycle.viewmodel.initializer
 import androidx.lifecycle.viewmodel.viewModelFactory
 import com.olvera.mira.di.appContainer
 import com.olvera.mira.domain.repository.MissionRepository
-import com.olvera.mira.domain.repository.UserRepository
+import com.olvera.mira.domain.repository.ProgressRepository
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
@@ -15,10 +15,10 @@ import kotlinx.coroutines.flow.stateIn
 
 class HomeViewModel(
     private val missionRepository: MissionRepository,
-    userRepository: UserRepository
+    progressRepository: ProgressRepository
 ) : ViewModel() {
 
-    val uiState: StateFlow<HomeUiState> = userRepository.progress
+    val uiState: StateFlow<HomeUiState> = progressRepository.progress
         .map { progress ->
             val missions = missionRepository.getAllMissions()
             val current = progress.currentDay
@@ -54,7 +54,7 @@ class HomeViewModel(
         val Factory = viewModelFactory {
             initializer {
                 val container = appContainer()
-                HomeViewModel(container.missionRepository, container.userRepository)
+                HomeViewModel(container.missionRepository, container.progressRepository)
             }
         }
     }

@@ -9,8 +9,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.olvera.mira.di.appContainer
 import com.olvera.mira.domain.model.Mission
 import com.olvera.mira.domain.repository.MissionRepository
-import com.olvera.mira.domain.repository.UserRepository
-import com.olvera.mira.ui.navigation.MiraDestinations
+import com.olvera.mira.domain.repository.ProgressRepository
+import com.olvera.mira.ui.navigation.MiraRoutes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -30,13 +30,13 @@ data class ReviewUiState(
 class ReviewViewModel(
     savedStateHandle: SavedStateHandle,
     missionRepository: MissionRepository,
-    private val userRepository: UserRepository
+    private val progressRepository: ProgressRepository
 ) : ViewModel() {
 
-    private val day: Int = checkNotNull(savedStateHandle[MiraDestinations.ARG_DAY])
+    private val day: Int = checkNotNull(savedStateHandle[MiraRoutes.ARG_DAY])
 
     private val _uiState = MutableStateFlow(
-        ReviewUiState(photoUri = checkNotNull(savedStateHandle[MiraDestinations.ARG_URI]))
+        ReviewUiState(photoUri = checkNotNull(savedStateHandle[MiraRoutes.ARG_URI]))
     )
     val uiState = _uiState.asStateFlow()
 
@@ -58,7 +58,7 @@ class ReviewViewModel(
         if (_uiState.value.isSaving) return
         _uiState.update { it.copy(isSaving = true) }
         viewModelScope.launch {
-            userRepository.completeDay(day, _uiState.value.photoUri)
+            progressRepository.completeDay(day, _uiState.value.photoUri)
             _uiState.update { it.copy(isSaving = false, isSaved = true) }
         }
     }
@@ -70,7 +70,7 @@ class ReviewViewModel(
                 ReviewViewModel(
                     createSavedStateHandle(),
                     container.missionRepository,
-                    container.userRepository
+                    container.progressRepository
                 )
             }
         }

@@ -12,9 +12,36 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.olvera.mira.ui.home.HomeDestination
+import com.olvera.mira.ui.theme.MiraTextPrimary
 import com.olvera.mira.ui.theme.TextMuted
 
 /** Placeholder for tabs planned in later milestones (Explorar, Retos, Perfil). */
+@Composable
+fun ComingSoonScreen(destination: HomeDestination, modifier: Modifier = Modifier) {
+    when (destination) {
+        HomeDestination.EXPLORE -> ComingSoonScreen(
+            emoji = "🗺️",
+            title = "Explorar",
+            description = "Un mapa con misiones fotográficas cerca de ti.",
+            modifier = modifier
+        )
+        HomeDestination.CHALLENGES -> ComingSoonScreen(
+            emoji = "🤝",
+            title = "Retos",
+            description = "Invita a tus amigos y comparen sus fotos de cada día.",
+            modifier = modifier
+        )
+        HomeDestination.PROFILE -> ComingSoonScreen(
+            emoji = "👤",
+            title = "Perfil",
+            description = "Tus habilidades, insignias y fotos favoritas.",
+            modifier = modifier
+        )
+        HomeDestination.HOME -> Unit
+    }
+}
+
 @Composable
 fun ComingSoonScreen(
     emoji: String,
@@ -30,7 +57,7 @@ fun ComingSoonScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically)
     ) {
         Text(emoji, fontSize = 56.sp)
-        Text(title, style = MaterialTheme.typography.headlineSmall)
+        Text(title, style = MaterialTheme.typography.headlineSmall, color = MiraTextPrimary)
         Text(description, color = TextMuted, textAlign = TextAlign.Center)
         Text("Próximamente", style = MaterialTheme.typography.labelLarge, color = TextMuted)
     }

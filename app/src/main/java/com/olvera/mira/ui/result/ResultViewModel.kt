@@ -9,8 +9,8 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.olvera.mira.di.appContainer
 import com.olvera.mira.domain.model.Mission
 import com.olvera.mira.domain.repository.MissionRepository
-import com.olvera.mira.domain.repository.UserRepository
-import com.olvera.mira.ui.navigation.MiraDestinations
+import com.olvera.mira.domain.repository.ProgressRepository
+import com.olvera.mira.ui.navigation.MiraRoutes
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
@@ -25,12 +25,12 @@ data class ResultUiState(
 class ResultViewModel(
     savedStateHandle: SavedStateHandle,
     missionRepository: MissionRepository,
-    userRepository: UserRepository
+    progressRepository: ProgressRepository
 ) : ViewModel() {
 
-    private val day: Int = checkNotNull(savedStateHandle[MiraDestinations.ARG_DAY])
+    private val day: Int = checkNotNull(savedStateHandle[MiraRoutes.ARG_DAY])
 
-    val uiState: StateFlow<ResultUiState> = userRepository.progress
+    val uiState: StateFlow<ResultUiState> = progressRepository.progress
         .map { progress ->
             ResultUiState(
                 mission = missionRepository.getDailyMission(day),
@@ -47,7 +47,7 @@ class ResultViewModel(
                 ResultViewModel(
                     createSavedStateHandle(),
                     container.missionRepository,
-                    container.userRepository
+                    container.progressRepository
                 )
             }
         }

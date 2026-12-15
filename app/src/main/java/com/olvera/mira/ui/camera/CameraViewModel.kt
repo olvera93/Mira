@@ -9,7 +9,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.olvera.mira.di.appContainer
 import com.olvera.mira.domain.model.Mission
 import com.olvera.mira.domain.repository.MissionRepository
-import com.olvera.mira.ui.navigation.MiraDestinations
+import com.olvera.mira.ui.navigation.MiraRoutes
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
@@ -28,7 +28,7 @@ class CameraViewModel(
     missionRepository: MissionRepository
 ) : ViewModel() {
 
-    val day: Int = checkNotNull(savedStateHandle[MiraDestinations.ARG_DAY])
+    val day: Int = checkNotNull(savedStateHandle[MiraRoutes.ARG_DAY])
 
     private val _uiState = MutableStateFlow(CameraUiState())
     val uiState = _uiState.asStateFlow()

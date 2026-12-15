@@ -2,20 +2,42 @@ package com.olvera.mira.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Mira palette: near-black surfaces with warm golden accents (see UI concept).
-val Ink = Color(0xFF0D0D0F)
-val Charcoal = Color(0xFF17171A)
-val Graphite = Color(0xFF232327)
-val Smoke = Color(0xFF34343A)
+val Purple80 = Color(0xFFD0BCFF)
+val PurpleGrey80 = Color(0xFFCCC2DC)
+val Pink80 = Color(0xFFEFB8C8)
 
-val Gold = Color(0xFFF0B544)
-val GoldDeep = Color(0xFFC98A1E)
-val Amber = Color(0xFF8A5A1C)
+val Purple40 = Color(0xFF6650a4)
+val PurpleGrey40 = Color(0xFF625b71)
+val Pink40 = Color(0xFF7D5260)
 
-val Cream = Color(0xFFF6F1E7)
-val OnCream = Color(0xFF16140F)
-val TextPrimary = Color(0xFFF4F1EA)
-val TextMuted = Color(0xFFA19D95)
+val MiraCream = Color(0xFFF4F0E8)
+val MiraInk = Color(0xFF20251D)
+val MiraMuted = Color(0xFF51564D)
+val MiraLime = Color(0xFFD4FF57)
+val MiraHeroStart = Color(0xFF18231E)
+val MiraHeroEnd = Color(0xFF53694F)
 
-val Success = Color(0xFF3FBF6A)
+val MiraNightBackground = Color(0xFF111714)
+val MiraNightSurface = Color(0xFF202B25)
+val MiraNightCard = Color(0xFF29352E)
+
+val MiraTextPrimary = Color(0xFFF4F0E8)
+val MiraTextSecondary = Color(0xFFAEB8AE)
+
+val MiraNightBorder = Color(0xFF354039)
+
+// Aliases used by the mission flow screens (lesson, camera, review, result),
+// mapped onto the Mira night palette above.
+val Ink = MiraNightBackground
+val Charcoal = MiraNightSurface
+val Graphite = MiraNightCard
+val Smoke = MiraNightBorder
+val Gold = MiraLime
+val GoldDeep = Color(0xFFA8D12E)
+val Amber = MiraHeroEnd
+val Cream = MiraCream
+val OnCream = MiraInk
+val TextPrimary = MiraTextPrimary
+val TextMuted = MiraTextSecondary
+val Success = MiraLime
 val ErrorRed = Color(0xFFFF6B5E)

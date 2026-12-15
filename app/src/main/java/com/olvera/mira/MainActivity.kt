@@ -4,52 +4,82 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
+import androidx.compose.material3.Scaffold
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.olvera.mira.ui.navigation.MiraDestinations
-import com.olvera.mira.ui.navigation.MiraNavHost
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.olvera.mira.ui.home.HomeViewModel
+import com.olvera.mira.ui.navigation.MiraNavigation
+import com.olvera.mira.ui.onboarding.OnboardingScreen
+import com.olvera.mira.ui.onboarding.OnboardingViewModel
+import com.olvera.mira.ui.onboarding.OnboardingViewModelFactory
 import com.olvera.mira.ui.theme.MiraTheme
-import kotlinx.coroutines.flow.first
 
 class MainActivity : ComponentActivity() {
+
+    private val container by lazy { (application as MiraApplication).container }
+
+    private val homeViewModel: HomeViewModel by viewModels { HomeViewModel.Factory }
+
+    private val onboardingViewModel: OnboardingViewModel by viewModels {
+        OnboardingViewModelFactory(container.preferencesRepository)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
-        val userRepository = (application as MiraApplication).container.userRepository
-
         setContent {
             MiraTheme {
-                // Read the saved profile once to decide where the app starts.
-                val startDestination by produceState<String?>(initialValue = null) {
-                    val profile = userRepository.profile.first()
-                    value = if (profile.onboardingCompleted) {
-                        MiraDestinations.HOME
-                    } else {
-                        MiraDestinations.ONBOARDING
-                    }
-                }
 
-                val start = startDestination
-                if (start == null) {
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(MaterialTheme.colorScheme.background),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator()
+                val onboardingState =
+                    onboardingViewModel.uiState
+                        .collectAsStateWithLifecycle()
+                        .value
+
+                val homeState =
+                    homeViewModel.uiState
+                        .collectAsStateWithLifecycle()
+                        .value
+
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    when {
+                        onboardingState.isCheckingPreferences -> {
+                            Box(
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .padding(innerPadding),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                CircularProgressIndicator()
+                            }
+                        }
+
+                        onboardingState.isCompleted -> {
+                            MiraNavigation(
+                                homeUiState = homeState,
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
+
+                        else -> {
+                            OnboardingScreen(
+                                uiState = onboardingState,
+                                onNext = onboardingViewModel::nextStep,
+                                onPrevious = onboardingViewModel::previousStep,
+                                onToggleInterest = onboardingViewModel::toggleInterest,
+                                onSelectLevel = onboardingViewModel::selectLevel,
+                                onSetDailyMinutes = onboardingViewModel::setDailyMinutes,
+                                onComplete = onboardingViewModel::completeOnboarding,
+                                modifier = Modifier.padding(innerPadding)
+                            )
+                        }
                     }
-                } else {
-                    MiraNavHost(startDestination = start, modifier = Modifier.fillMaxSize())
                 }
             }
         }

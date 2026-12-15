@@ -2,15 +2,12 @@ package com.olvera.mira.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -19,7 +16,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -35,7 +31,6 @@ import com.olvera.mira.ui.theme.Cream
 import com.olvera.mira.ui.theme.Gold
 import com.olvera.mira.ui.theme.GoldDeep
 import com.olvera.mira.ui.theme.Graphite
-import com.olvera.mira.ui.theme.Ink
 import com.olvera.mira.ui.theme.OnCream
 import com.olvera.mira.ui.theme.Smoke
 import com.olvera.mira.ui.theme.TextPrimary
@@ -89,41 +84,7 @@ fun MiraSecondaryButton(
     }
 }
 
-/**
- * Warm gradient panel standing in for mission photography until real
- * imagery is added. Shows a large emoji as the visual anchor.
- */
-@Composable
-fun SunsetHeader(
-    emoji: String,
-    modifier: Modifier = Modifier,
-    height: Dp = 220.dp,
-    cornerRadius: Dp = 24.dp,
-    content: @Composable BoxScope.() -> Unit = {}
-) {
-    Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .heightIn(min = height)
-            .clip(RoundedCornerShape(cornerRadius))
-            .background(
-                Brush.verticalGradient(
-                    0f to Color(0xFF3A2A1A),
-                    0.55f to Color(0xFF7A4B1E),
-                    1f to Ink
-                )
-            )
-    ) {
-        Text(
-            text = emoji,
-            fontSize = 72.sp,
-            modifier = Modifier.align(Alignment.Center)
-        )
-        content()
-    }
-}
-
-/** Gold label in small caps, e.g. "DÍA 1 · TÉCNICA". */
+/** Accent label in small caps, e.g. "DÍA 1 · TÉCNICA". */
 @Composable
 fun Eyebrow(text: String, modifier: Modifier = Modifier) {
     Text(

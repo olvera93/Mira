@@ -1,6 +1,12 @@
 package com.olvera.mira.ui.mission
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -23,8 +29,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.olvera.mira.ui.components.Eyebrow
 import com.olvera.mira.ui.components.MiraPrimaryButton
-import com.olvera.mira.ui.components.SunsetHeader
+import com.olvera.mira.R
 import com.olvera.mira.ui.theme.Gold
+import com.olvera.mira.ui.theme.Ink
 import com.olvera.mira.ui.theme.Graphite
 import com.olvera.mira.ui.theme.TextMuted
 import com.olvera.mira.ui.theme.TextPrimary
@@ -40,12 +47,12 @@ fun LessonScreen(
     val mission = uiState.mission ?: return
     val lesson = mission.lesson
 
-    Column(modifier = modifier.fillMaxSize()) {
+    Column(modifier = modifier.fillMaxSize().background(Ink)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             TextButton(onClick = onBack) {
                 Text("←", style = MaterialTheme.typography.headlineSmall, color = TextPrimary)
             }
-            Text("Técnica del día", style = MaterialTheme.typography.titleMedium)
+            Text("Técnica del día", style = MaterialTheme.typography.titleMedium, color = TextPrimary)
         }
 
         Column(
@@ -55,7 +62,15 @@ fun LessonScreen(
                 .padding(horizontal = 20.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
-            SunsetHeader(emoji = mission.emoji, height = 200.dp)
+            Image(
+                painter = painterResource(R.drawable.onboarding_city),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(200.dp)
+                    .clip(RoundedCornerShape(24.dp))
+            )
             Eyebrow(mission.technique)
             Text(lesson.title, style = MaterialTheme.typography.headlineSmall)
             Text("⏱ 1 min · Tutorial rápido", style = MaterialTheme.typography.bodySmall, color = TextMuted)
