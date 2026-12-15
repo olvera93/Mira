@@ -20,12 +20,14 @@ import com.olvera.mira.ui.home.components.FeaturedMissionCard
 import com.olvera.mira.ui.home.components.HomeHeader
 import com.olvera.mira.ui.home.components.NearbyMissionsSection
 import com.olvera.mira.ui.home.components.WeeklyProgress
+import com.olvera.mira.ui.placeholder.ComingSoonScreen
 import com.olvera.mira.ui.theme.MiraNightBackground
 
 @Composable
 fun HomeScreen(
     uiState: HomeUiState,
     onMissionClick: () -> Unit,
+    onCameraClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
 
@@ -39,7 +41,12 @@ fun HomeScreen(
             .background(MiraNightBackground)
     ) {
 
-        Column(
+        if (selectedDestination != HomeDestination.HOME) {
+            ComingSoonScreen(
+                destination = selectedDestination,
+                modifier = modifier.weight(1f)
+            )
+        } else Column(
             modifier = modifier
                 .weight(1f)
                 .fillMaxWidth()
@@ -84,7 +91,7 @@ fun HomeScreen(
             onDestinationSelected = { destination ->
                 selectedDestination = destination
             },
-            onCameraClick = {}
+            onCameraClick = onCameraClick
         )
     }
 }

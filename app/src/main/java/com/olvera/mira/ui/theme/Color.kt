@@ -25,3 +25,19 @@ val MiraTextPrimary = Color(0xFFF4F0E8)
 val MiraTextSecondary = Color(0xFFAEB8AE)
 
 val MiraNightBorder = Color(0xFF354039)
+
+// Aliases used by the mission flow screens (lesson, camera, review, result),
+// mapped onto the Mira night palette above.
+val Ink = MiraNightBackground
+val Charcoal = MiraNightSurface
+val Graphite = MiraNightCard
+val Smoke = MiraNightBorder
+val Gold = MiraLime
+val GoldDeep = Color(0xFFA8D12E)
+val Amber = MiraHeroEnd
+val Cream = MiraCream
+val OnCream = MiraInk
+val TextPrimary = MiraTextPrimary
+val TextMuted = MiraTextSecondary
+val Success = MiraLime
+val ErrorRed = Color(0xFFFF6B5E)

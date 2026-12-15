@@ -1,5 +1,6 @@
 package com.olvera.mira.ui.mission.detail
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -8,8 +9,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
@@ -18,6 +22,7 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -31,6 +36,7 @@ import com.olvera.mira.domain.model.Mission
 import com.olvera.mira.ui.theme.MiraInk
 import com.olvera.mira.ui.theme.MiraLime
 import com.olvera.mira.ui.theme.MiraNightBackground
+import com.olvera.mira.ui.theme.MiraNightBorder
 import com.olvera.mira.ui.theme.MiraNightSurface
 import com.olvera.mira.ui.theme.MiraTextPrimary
 import com.olvera.mira.ui.theme.MiraTextSecondary
@@ -41,7 +47,9 @@ fun MissionDetailScreen(
     imageRes: Int,
     onBack: () -> Unit,
     onStartCapture: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onLearnTechnique: (() -> Unit)? = null,
+    isUnlocked: Boolean = true
 ) {
 
     Column(
@@ -141,6 +149,67 @@ fun MissionDetailScreen(
                             color = MiraTextPrimary,
                             style = MaterialTheme.typography.titleMedium
                         )
+
+                        Text(
+                            text = mission.techniqueExplanation,
+                            color = MiraTextSecondary,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+
+                if (mission.practiceSteps.isNotEmpty()) {
+                    Text(
+                        text = "PRÁCTICA",
+                        color = MiraLime,
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        mission.practiceSteps.forEachIndexed { index, step ->
+                            PracticeStep(number = index + 1, text = step)
+                        }
+                    }
+                }
+
+                Card(
+                    colors = CardDefaults.cardColors(
+                        containerColor = MiraLime.copy(alpha = 0.12f)
+                    ),
+                    shape = RoundedCornerShape(18.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = "OBJETIVO DE TU FOTO",
+                            color = MiraLime,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold
+                        )
+
+                        Text(
+                            text = mission.photoObjective,
+                            color = MiraTextPrimary,
+                            style = MaterialTheme.typography.bodyLarge
+                        )
+                    }
+                }
+
+                if (onLearnTechnique != null) {
+                    OutlinedButton(
+                        onClick = onLearnTechnique,
+                        shape = RoundedCornerShape(50.dp),
+                        border = BorderStroke(1.dp, MiraNightBorder),
+                        colors = ButtonDefaults.outlinedButtonColors(
+                            containerColor = MiraNightSurface,
+                            contentColor = MiraTextPrimary
+                        )
+                    ) {
+                        Text("▶  Aprende la técnica (1 min)")
                     }
                 }
 
@@ -152,7 +221,13 @@ fun MissionDetailScreen(
             }
         }
 
-        Button(
+        if (!isUnlocked) {
+            Text(
+                text = "🔒 Completa el día anterior para desbloquear esta misión.",
+                color = MiraTextSecondary,
+                modifier = Modifier.padding(horizontal = 20.dp, vertical = 12.dp)
+            )
+        } else Button(
             onClick = onStartCapture,
             modifier = Modifier
                 .fillMaxWidth()
@@ -169,5 +244,39 @@ fun MissionDetailScreen(
                 fontWeight = FontWeight.SemiBold
             )
         }
+    }
+}
+
+@Composable
+private fun PracticeStep(
+    number: Int,
+    text: String,
+    modifier: Modifier = Modifier
+) {
+    Row(
+        modifier = modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.Top
+    ) {
+        Box(
+            modifier = Modifier
+                .size(28.dp)
+                .background(MiraNightSurface, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = number.toString(),
+                color = MiraLime,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        Text(
+            text = text,
+            color = MiraTextPrimary,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f)
+        )
     }
 }
