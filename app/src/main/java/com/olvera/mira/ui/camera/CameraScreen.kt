@@ -152,7 +152,6 @@ fun CameraScreen(
                         controller = controller,
                         onSaved = { uri ->
                             isCapturing = false
-                            Toast.makeText(context, "¡Foto guardada!", Toast.LENGTH_SHORT).show()
                             onPhotoTaken(uri)
                         },
                         onError = { message ->
