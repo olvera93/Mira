@@ -4,6 +4,9 @@ import android.Manifest
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.camera.view.CameraController
+import androidx.camera.view.LifecycleCameraController
+import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,7 +29,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.olvera.mira.ui.theme.MiraInk
 import com.olvera.mira.ui.theme.MiraLime
 import com.olvera.mira.ui.theme.MiraNightBackground
@@ -40,6 +45,7 @@ fun CameraScreen(
 ) {
 
     val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
     var hasPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
@@ -55,6 +61,18 @@ fun CameraScreen(
         if (!hasPermission) launcher.launch(Manifest.permission.CAMERA)
     }
 
+    // CameraX controller: handles binding, tap-to-focus and pinch-to-zoom.
+    val controller = remember {
+        LifecycleCameraController(context).apply {
+            setEnabledUseCases(CameraController.IMAGE_CAPTURE)
+        }
+    }
+
+    // Start the camera when the screen is visible and stop it when we leave.
+    LaunchedEffect(lifecycleOwner, hasPermission) {
+        if (hasPermission) controller.bindToLifecycle(lifecycleOwner)
+    }
+
     if (hasPermission) {
         Box(
             modifier = modifier
@@ -62,9 +80,14 @@ fun CameraScreen(
                 .background(Color.Black),
             contentAlignment = Alignment.Center
         ) {
-            Text(
-                "Cámara lista",
-                color = Color.White
+            AndroidView(
+                factory = { ctx ->
+                    PreviewView(ctx).apply {
+                        scaleType = PreviewView.ScaleType.FILL_CENTER
+                        this.controller = controller
+                    }
+                },
+                modifier = Modifier.fillMaxSize()
             )
         }
     } else {
