@@ -24,6 +24,25 @@ class FakeMissionRepository : MissionRepository {
             ),
             photoObjective = "Consigue una fotografía de un objeto o detalle cotidiano que, gracias a tu perspectiva, parezca extraordinario.",
             durationMinutes = 10
+        ),
+        Mission(
+            id = "city-thirds-02",
+            dayNumber = 2,
+            title = "Saca al sujeto del centro",
+            hook = "Una foto con el sujeto a un lado suele contar más.",
+            instructions = "Elige un sujeto de tu ciudad y colócalo sobre una de las líneas o puntos de la regla de los tercios.",
+            technique = "Regla de los tercios",
+            techniqueExplanation = "Imagina tu foto dividida en una cuadrícula de 3 × 3.\n\n" +
+                "Los cuatro puntos donde se cruzan las líneas son lugares naturales para tu sujeto. " +
+                "Colocarlo ahí, en vez de en el centro, deja espacio para que la foto respire y guía la mirada.\n\n" +
+                "En la cámara de Mira, activa \"Guía\" para ver la cuadrícula mientras encuadras.",
+            practiceSteps = listOf(
+                "Abre la cámara y activa la Guía para ver la cuadrícula.",
+                "Coloca a tu sujeto sobre uno de los cuatro puntos de cruce.",
+                "Si hay horizonte, alinéalo con la línea de arriba o la de abajo, nunca en medio."
+            ),
+            photoObjective = "Consigue una fotografía donde el sujeto esté sobre uno de los puntos de la regla de los tercios y no en el centro.",
+            durationMinutes = 10
         )
     )
 
