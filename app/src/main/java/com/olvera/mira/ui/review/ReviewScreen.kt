@@ -51,7 +51,8 @@ fun ReviewScreen(
     mission: Mission?,
     onRetake: () -> Unit,
     onSubmit: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    isSubmitting: Boolean = false
 ) {
     Column(
         modifier = modifier
@@ -133,6 +134,7 @@ fun ReviewScreen(
 
         Button(
             onClick = onSubmit,
+            enabled = !isSubmitting,
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = 20.dp, vertical = 12.dp)
@@ -143,7 +145,7 @@ fun ReviewScreen(
                 contentColor = MiraInk
             )
         ) {
-            Text("Enviar mi foto", fontWeight = FontWeight.SemiBold)
+            Text(if (isSubmitting) "Guardando..." else "Enviar mi foto", fontWeight = FontWeight.SemiBold)
         }
     }
 }
