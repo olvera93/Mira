@@ -155,7 +155,7 @@ fun ReviewScreen(
  * side is at most 1600 px, which keeps big camera photos from using too much memory.
  */
 @Composable
-private fun PhotoFromUri(uri: String, modifier: Modifier = Modifier) {
+internal fun PhotoFromUri(uri: String, modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val bitmap by produceState<ImageBitmap?>(initialValue = null, uri) {
         value = withContext(Dispatchers.IO) {
