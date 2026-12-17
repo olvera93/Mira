@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,6 +23,7 @@ import com.olvera.mira.ui.home.components.HomeHeader
 import com.olvera.mira.ui.home.components.NearbyMissionsSection
 import com.olvera.mira.ui.home.components.WeeklyProgress
 import com.olvera.mira.ui.theme.MiraNightBackground
+import com.olvera.mira.ui.theme.MiraTextSecondary
 
 @Composable
 fun HomeScreen(
@@ -75,6 +78,14 @@ fun HomeScreen(
                     onSeeAllClick = {
 
                     }
+                )
+            }
+
+            if (!uiState.isLoading && uiState.dailyMission == null) {
+                Text(
+                    text = "La misión de hoy llega pronto.",
+                    color = MiraTextSecondary,
+                    style = MaterialTheme.typography.bodyMedium
                 )
             }
         }

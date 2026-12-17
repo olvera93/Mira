@@ -7,5 +7,8 @@ data class Mission(
     val hook: String,
     val instructions: String,
     val technique: String,
+    val techniqueExplanation: String,
+    val practiceSteps: List<String>,
+    val photoObjective: String,
     val durationMinutes: Int
 )
