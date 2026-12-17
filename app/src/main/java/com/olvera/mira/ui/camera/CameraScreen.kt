@@ -14,6 +14,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.semantics.Role
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -23,6 +24,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.view.CameraController
 import androidx.camera.view.LifecycleCameraController
 import androidx.camera.view.PreviewView
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -32,6 +34,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -88,6 +92,9 @@ fun CameraScreen(
     // True while a photo is being saved, so a double tap doesn't save two.
     var isCapturing by remember { mutableStateOf(false) }
 
+    // Rule-of-thirds guide over the preview; the "Guía" chip turns it on and off.
+    var showGuide by remember { mutableStateOf(true) }
+
     // Start the camera when the screen is visible and stop it when we leave.
     LaunchedEffect(lifecycleOwner, hasPermission) {
         if (hasPermission) controller.bindToLifecycle(lifecycleOwner)
@@ -108,6 +115,23 @@ fun CameraScreen(
                     }
                 },
                 modifier = Modifier.fillMaxSize()
+            )
+
+            if (showGuide) RuleOfThirdsGuide()
+
+            FilterChip(
+                selected = showGuide,
+                onClick = { showGuide = !showGuide },
+                label = { Text("Guía") },
+                colors = FilterChipDefaults.filterChipColors(
+                    containerColor = Color.Black.copy(alpha = 0.4f),
+                    labelColor = Color.White,
+                    selectedContainerColor = MiraLime,
+                    selectedLabelColor = MiraInk
+                ),
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(12.dp)
             )
 
             TextButton(
@@ -183,6 +207,32 @@ fun CameraScreen(
         }
     }
 
+}
+
+/**
+ * Two vertical and two horizontal lines that split the frame into thirds.
+ * Placing the subject on a crossing point usually makes a stronger photo.
+ */
+@Composable
+private fun RuleOfThirdsGuide(modifier: Modifier = Modifier) {
+    Canvas(modifier = modifier.fillMaxSize()) {
+        val color = Color.White.copy(alpha = 0.6f)
+        val stroke = 1.5f * density
+        for (i in 1..2) {
+            val x = size.width * i / 3f
+            val y = size.height * i / 3f
+            drawLine(color, Offset(x, 0f), Offset(x, size.height), stroke)
+            drawLine(color, Offset(0f, y), Offset(size.width, y), stroke)
+        }
+        // Small dots on the four "power points".
+        for (i in 1..2) for (j in 1..2) {
+            drawCircle(
+                color = color,
+                radius = 4f * density,
+                center = Offset(size.width * i / 3f, size.height * j / 3f)
+            )
+        }
+    }
 }
 
 /** Round white shutter, like concept screen 4. */
