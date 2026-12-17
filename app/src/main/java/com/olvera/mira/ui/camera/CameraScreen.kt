@@ -2,6 +2,22 @@ package com.olvera.mira.ui.camera
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.content.ContentValues
+import android.content.Context
+import android.net.Uri
+import android.provider.MediaStore
+import android.widget.Toast
+import androidx.camera.core.ImageCapture
+import androidx.camera.core.ImageCaptureException
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.semantics.Role
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.view.CameraController
@@ -41,7 +57,8 @@ import com.olvera.mira.ui.theme.MiraTextSecondary
 @Composable
 fun CameraScreen(
     onBack: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onPhotoTaken: (Uri) -> Unit = {}
 ) {
 
     val context = LocalContext.current
@@ -68,6 +85,9 @@ fun CameraScreen(
         }
     }
 
+    // True while a photo is being saved, so a double tap doesn't save two.
+    var isCapturing by remember { mutableStateOf(false) }
+
     // Start the camera when the screen is visible and stop it when we leave.
     LaunchedEffect(lifecycleOwner, hasPermission) {
         if (hasPermission) controller.bindToLifecycle(lifecycleOwner)
@@ -88,6 +108,42 @@ fun CameraScreen(
                     }
                 },
                 modifier = Modifier.fillMaxSize()
+            )
+
+            TextButton(
+                onClick = onBack,
+                modifier = Modifier
+                    .align(Alignment.TopStart)
+                    .padding(8.dp)
+            ) {
+                Text("✕", color = Color.White, style = MaterialTheme.typography.titleLarge)
+            }
+
+            ShutterButton(
+                enabled = !isCapturing,
+                onClick = {
+                    isCapturing = true
+                    takePhoto(
+                        context = context,
+                        controller = controller,
+                        onSaved = { uri ->
+                            isCapturing = false
+                            Toast.makeText(context, "¡Foto guardada!", Toast.LENGTH_SHORT).show()
+                            onPhotoTaken(uri)
+                        },
+                        onError = { message ->
+                            isCapturing = false
+                            Toast.makeText(
+                                context,
+                                message ?: "No se pudo tomar la foto.",
+                                Toast.LENGTH_SHORT
+                            ).show()
+                        }
+                    )
+                },
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = 32.dp)
             )
         }
     } else {
@@ -127,4 +183,65 @@ fun CameraScreen(
         }
     }
 
+}
+
+/** Round white shutter, like concept screen 4. */
+@Composable
+private fun ShutterButton(
+    enabled: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Box(
+        modifier = modifier
+            .size(78.dp)
+            .border(4.dp, Color.White, CircleShape)
+            .padding(8.dp)
+            .clip(CircleShape)
+            .background(if (enabled) Color.White else Color.Gray)
+            .clickable(
+                enabled = enabled,
+                onClickLabel = "Tomar foto",
+                role = Role.Button,
+                onClick = onClick
+            )
+    )
+}
+
+/**
+ * Takes a photo and saves it to the gallery in Pictures/Mira.
+ * No storage permission is needed on API 29+ (our minSdk).
+ */
+private fun takePhoto(
+    context: Context,
+    controller: LifecycleCameraController,
+    onSaved: (Uri) -> Unit,
+    onError: (String?) -> Unit
+) {
+    val name = "MIRA_" + SimpleDateFormat("yyyyMMdd_HHmmss", Locale.US).format(Date())
+    val values = ContentValues().apply {
+        put(MediaStore.MediaColumns.DISPLAY_NAME, name)
+        put(MediaStore.MediaColumns.MIME_TYPE, "image/jpeg")
+        put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Mira")
+    }
+    val options = ImageCapture.OutputFileOptions.Builder(
+        context.contentResolver,
+        MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
+        values
+    ).build()
+
+    controller.takePicture(
+        options,
+        ContextCompat.getMainExecutor(context),
+        object : ImageCapture.OnImageSavedCallback {
+            override fun onImageSaved(output: ImageCapture.OutputFileResults) {
+                val uri = output.savedUri
+                if (uri != null) onSaved(uri) else onError("La foto no se guardó.")
+            }
+
+            override fun onError(exception: ImageCaptureException) {
+                onError(exception.message)
+            }
+        }
+    )
 }
