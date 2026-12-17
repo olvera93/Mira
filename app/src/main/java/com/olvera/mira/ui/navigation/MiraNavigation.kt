@@ -10,6 +10,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.olvera.mira.R
+import com.olvera.mira.ui.camera.CameraScreen
 import com.olvera.mira.ui.home.HomeScreen
 import com.olvera.mira.ui.home.HomeUiState
 import com.olvera.mira.ui.mission.detail.MissionDetailScreen
@@ -17,6 +18,8 @@ import com.olvera.mira.ui.mission.detail.MissionDetailScreen
 private object MiraRoutes {
     const val HOME = "home"
     const val MISSION_DETAIL = "mission_detail"
+
+    const val CAMERA = "camera"
 }
 
 @Composable
@@ -52,7 +55,7 @@ fun MiraNavigation(
                         navController.popBackStack()
                     },
                     onStartCapture = {
-
+                        navController.navigate(MiraRoutes.CAMERA)
                     }
                 )
             } else {
@@ -63,6 +66,14 @@ fun MiraNavigation(
                     Text("No hay una misión disponible.")
                 }
             }
+        }
+
+        composable(MiraRoutes.CAMERA) {
+            CameraScreen(
+                onBack = {
+                    navController.popBackStack()
+                }
+            )
         }
     }
 }
